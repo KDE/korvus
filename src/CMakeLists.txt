@@ -58,9 +58,51 @@ ecm_finalize_qml_module(qhauk DESTINATION ${KDE_INSTALL_QMLDIR})
 qt_add_executable(korvus MACOSX_BUNDLE main.cpp)
 if (IOS)
     set(asset_catalog ${PROJECT_SOURCE_DIR}/ios/Assets.xcassets)
-    target_sources(korvus PRIVATE ${asset_catalog})
-    set_source_files_properties(${asset_catalog} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    set_target_properties(korvus PROPERTIES XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon)
+    if (CMAKE_GENERATOR STREQUAL "Xcode")
+        target_sources(korvus PRIVATE ${asset_catalog})
+        set_source_files_properties(${asset_catalog} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+        set_target_properties(korvus PROPERTIES XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon)
+    else()
+        if (CMAKE_OSX_SYSROOT MATCHES "[Ss]imulator")
+            set(ios_sdk iphonesimulator)
+        else()
+            set(ios_sdk iphoneos)
+        endif()
+        set(ios_resources ${CMAKE_CURRENT_BINARY_DIR}/ios_resources)
+        set(compiled_assets
+            ${ios_resources}/Assets.car
+            ${ios_resources}/AppIcon60x60@2x.png
+            ${ios_resources}/AppIcon76x76@2x~ipad.png
+        )
+        set(compiled_launch_screen ${ios_resources}/LaunchScreen.storyboardc)
+        set(launch_screen $<TARGET_PROPERTY:korvus,_qt_ios_launch_screen_path>)
+        file(GLOB_RECURSE asset_catalog_files ${asset_catalog}/*)
+        add_custom_command(OUTPUT ${compiled_assets}
+            COMMAND xcrun --sdk ${ios_sdk} actool ${asset_catalog}
+                --compile ${ios_resources}
+                --platform ${ios_sdk}
+                --minimum-deployment-target ${CMAKE_OSX_DEPLOYMENT_TARGET}
+                --target-device iphone --target-device ipad
+                --app-icon AppIcon
+                --output-partial-info-plist ${ios_resources}/assetcatalog_generated_info.plist
+            DEPENDS ${asset_catalog_files}
+            VERBATIM
+        )
+        add_custom_command(OUTPUT ${compiled_launch_screen}
+            COMMAND xcrun --sdk ${ios_sdk} ibtool ${launch_screen}
+                --compile ${compiled_launch_screen}
+                --minimum-deployment-target ${CMAKE_OSX_DEPLOYMENT_TARGET}
+                --target-device iphone --target-device ipad
+            DEPENDS ${launch_screen}
+            VERBATIM
+        )
+        target_sources(korvus PRIVATE ${compiled_assets} ${compiled_launch_screen})
+        set_source_files_properties(${compiled_assets} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+        add_custom_command(TARGET korvus POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory ${compiled_launch_screen} $<TARGET_BUNDLE_CONTENT_DIR:korvus>/LaunchScreen.storyboardc
+            VERBATIM
+        )
+    endif()
 elseif (APPLE)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/logo.svg)
     file(READ ${PROJECT_SOURCE_DIR}/logo.svg logo_svg)
