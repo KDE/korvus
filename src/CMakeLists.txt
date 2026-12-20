@@ -58,6 +58,8 @@ target_link_libraries(korvus PRIVATE qhaukplugin utilityplugin Qt6::Quick Qt6::Q
 set_target_properties(korvus
         PROPERTIES
             MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/Info.plist"
+            MACOSX_BUNDLE_GUI_IDENTIFIER org.kde.korvus
+            MACOSX_BUNDLE_BUNDLE_NAME Korvus
             OUTPUT_NAME Korvus
 )
 

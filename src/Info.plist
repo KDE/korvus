@@ -21,11 +21,11 @@
     <key>CFBundleVersion</key>
     <string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
     <key>NSLocationUsageDescription</key>
-    <string>QHauk requires access to your location to share your real-time position.</string>
+    <string>Korvus requires access to your location to share your real-time position.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>QHauk requires access to your location to share your real-time position while the app is in use.</string>
+    <string>Korvus requires access to your location to share your real-time position while the app is in use.</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>QHauk requires access to your location to share your real-time position in the background and foreground.</string>
+    <string>Korvus requires access to your location to share your real-time position in the background and foreground.</string>
     <key>UIBackgroundModes</key>
     <array>
         <string>location</string>
