@@ -31,6 +31,7 @@ else()
     )
     target_link_libraries(qhauk_client PUBLIC Qt6::Core Qt6::OpenApiCommon)
 endif()
+target_compile_options(qhauk_client PRIVATE -UQT_NO_CAST_FROM_ASCII)
 
 add_library(qhauk STATIC
     haukreply.cpp
@@ -45,15 +46,16 @@ if (IOS)
     target_link_libraries(qhauk PRIVATE ${UIKIT_LIBRARY})
 endif()
 target_link_libraries(qhauk PRIVATE utility qhauk_client PUBLIC Qt6::Core Qt6::Positioning Qt6::Quick Qt6::Location)
-qt_add_qml_module(qhauk
+ecm_add_qml_module(qhauk
         URI org.kde.hauk
         VERSION 1.0
+        GENERATE_PLUGIN_SOURCE
 )
 
 
-#ecm_finalize_qml_module(qhauk DESTINATION ${KDE_INSTALL_QMLDIR})
+ecm_finalize_qml_module(qhauk DESTINATION ${KDE_INSTALL_QMLDIR})
 
-qt_add_executable(korvus MANUAL_FINALIZATION MACOSX_BUNDLE main.cpp)
+qt_add_executable(korvus MACOSX_BUNDLE main.cpp)
 target_link_libraries(korvus PRIVATE qhaukplugin utilityplugin Qt6::Quick Qt6::QuickControls2)
 set_target_properties(korvus
         PROPERTIES
@@ -67,7 +69,7 @@ set_source_files_properties(AppSettings.qml PROPERTIES
         QT_QML_SINGLETON_TYPE TRUE
 )
 
-qt_add_qml_module(korvus
+ecm_add_qml_module(korvus
         URI org.kde.korvus
         VERSION 1.0
         QML_FILES
@@ -77,9 +79,6 @@ qt_add_qml_module(korvus
         SettingsView.qml
         TouchMapView.qml
 )
-
-qt_finalize_executable(korvus)
-
-#ecm_finalize_qml_module(qhauk_app DESTINATION ${KDE_INSTALL_QMLDIR})
+ecm_finalize_qml_module(korvus DESTINATION ${KDE_INSTALL_QMLDIR})
 
 install(TARGETS korvus DESTINATION ${CMAKE_INSTALL_BINDIR})

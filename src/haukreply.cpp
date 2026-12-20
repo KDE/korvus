@@ -118,7 +118,7 @@ QString HaukCreateReply::shareId() const
 QList<QUrl> HaukPostReply::urls() const
 {
     if (status() == Status::Ok) {
-        const auto baseUrl = data(1).toString().replace("%s"_L1, "%1");
+        const auto baseUrl = data(1).toString().replace("%s"_L1, u"%1"_s);
         auto view = rawData() | std::views::drop(2) | std::views::transform([&baseUrl](const QStringView &url) { return QUrl(baseUrl.arg(url.toString())); });
         return {view.begin(), view.end()};
     }

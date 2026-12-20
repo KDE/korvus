@@ -20,7 +20,7 @@ include(KDEInstallDirs)
 include(KDECMakeSettings)
 include(ECMQmlModule)
 
-#include(KDECompilerSettings NO_POLICY_SCOPE)
+include(KDECompilerSettings NO_POLICY_SCOPE)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Quick QuickWidgets QuickControls2 OpenApiCommon Positioning Location)
 if (NOT ANDROID)

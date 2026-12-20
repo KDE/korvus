@@ -10,6 +10,8 @@
 #include "utility/loghandler.h"
 #include "utility/qhauknam.h"
 
+using namespace Qt::Literals::StringLiterals;
+
 namespace {
 Q_LOGGING_CATEGORY(lcApp, "korvus", QtDebugMsg)
 }
@@ -27,15 +29,15 @@ void start()
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setOrganizationName("KDE");
-    app.setOrganizationDomain("org.kde");
-    app.setApplicationName("Korvus");
+    app.setOrganizationName(u"KDE"_s);
+    app.setOrganizationDomain(u"org.kde"_s);
+    app.setApplicationName(u"Korvus"_s);
 
 #ifdef Q_DEBUG
     Utility::LogHandler::install();
 #endif
 #ifdef Q_OS_DARWIN
-    QQuickStyle::setStyle("iOS");
+    QQuickStyle::setStyle(u"iOS"_s);
 #endif
 
     QLocationPermission permission;
