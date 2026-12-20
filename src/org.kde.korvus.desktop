@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Korvus
+Comment=Share your real-time location with Hauk
+Exec=Korvus
+Icon=org.kde.korvus
+Categories=Qt;KDE;Utility;Maps;

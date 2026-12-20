@@ -56,6 +56,38 @@ ecm_add_qml_module(qhauk
 ecm_finalize_qml_module(qhauk DESTINATION ${KDE_INSTALL_QMLDIR})
 
 qt_add_executable(korvus MACOSX_BUNDLE main.cpp)
+if (IOS)
+    set(asset_catalog ${PROJECT_SOURCE_DIR}/ios/Assets.xcassets)
+    target_sources(korvus PRIVATE ${asset_catalog})
+    set_source_files_properties(${asset_catalog} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    set_target_properties(korvus PROPERTIES XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon)
+elseif (APPLE)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/logo.svg)
+    file(READ ${PROJECT_SOURCE_DIR}/logo.svg logo_svg)
+    string(REGEX REPLACE "^.*<svg[^>]*>(.*)</svg>.*$" "\\1" logo_svg_content "${logo_svg}")
+    file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/korvus.svg
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1024\" height=\"1024\" viewBox=\"0 0 1024 1024\">\n"
+        "<defs><mask id=\"squircle\"><rect x=\"100\" y=\"100\" width=\"824\" height=\"824\" rx=\"185\" ry=\"185\" fill=\"white\"/></mask></defs>\n"
+        "<g mask=\"url(#squircle)\"><g transform=\"translate(100 100) scale(3.433333)\">\n"
+        "${logo_svg_content}"
+        "</g></g>\n</svg>\n")
+    ecm_add_app_icon(korvus ICONS ${CMAKE_CURRENT_BINARY_DIR}/korvus.svg)
+elseif (ANDROID)
+    set_target_properties(korvus PROPERTIES
+        QT_ANDROID_PACKAGE_SOURCE_DIR ${PROJECT_SOURCE_DIR}/android
+        QT_ANDROID_APP_ICON "@drawable/ic_launcher"
+    )
+elseif (WIN32)
+    ecm_add_app_icon(korvus ICONS
+        ${PROJECT_SOURCE_DIR}/icons/16-apps-korvus.png
+        ${PROJECT_SOURCE_DIR}/icons/32-apps-korvus.png
+        ${PROJECT_SOURCE_DIR}/icons/48-apps-korvus.png
+        ${PROJECT_SOURCE_DIR}/icons/256-apps-korvus.png
+    )
+else()
+    install(FILES ${PROJECT_SOURCE_DIR}/logo.svg DESTINATION ${KDE_INSTALL_ICONDIR}/hicolor/scalable/apps RENAME org.kde.korvus.svg)
+    install(FILES org.kde.korvus.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+endif()
 target_link_libraries(korvus PRIVATE qhaukplugin utilityplugin Qt6::Quick Qt6::QuickControls2)
 set_target_properties(korvus
         PROPERTIES

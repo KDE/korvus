@@ -32,6 +32,7 @@ int main(int argc, char *argv[])
     app.setOrganizationName(u"KDE"_s);
     app.setOrganizationDomain(u"org.kde"_s);
     app.setApplicationName(u"Korvus"_s);
+    app.setDesktopFileName(u"org.kde.korvus"_s);
 
 #ifdef Q_DEBUG
     Utility::LogHandler::install();
