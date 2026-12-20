@@ -9,7 +9,6 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 include(FeatureSummary)
-if(FALSE)
 
 find_package(ECM 6.0.0 REQUIRED NO_MODULE)
 
@@ -22,7 +21,6 @@ include(KDECMakeSettings)
 include(ECMQmlModule)
 
 #include(KDECompilerSettings NO_POLICY_SCOPE)
-endif()
 
 find_package(Qt6 REQUIRED COMPONENTS Core Quick QuickWidgets QuickControls2 OpenApiCommon Positioning Location)
 if (NOT ANDROID)
