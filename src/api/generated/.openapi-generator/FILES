@@ -9,7 +9,5 @@ client/groupshare.h
 client/haukapi.cpp
 client/haukapi.h
 client/qhauk_clientexports.h
-client/sharemetadata.cpp
-client/sharemetadata.h
 client/soloshare.cpp
 client/soloshare.h

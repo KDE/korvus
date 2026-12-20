@@ -1,1 +1,1 @@
-/Users/h.vonreth/CLionProjects/qhauk/src/api/hauk.yaml
+/Users/h.vonreth/CraftRoot/download/git/kde/unreleased/qhauk/src/api/hauk.yaml

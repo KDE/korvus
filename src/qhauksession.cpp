@@ -260,7 +260,7 @@ void QHaukSession::requestGroupPositionsUpdate()
     qCDebug(lcSession) << "Requesting group positions update";
     d->m_haukApi->fetchLocations(d->m_shareId, {}, d->m_lastPositionFetchTime, this, [this](const QRestReply &reply, const Hauk::GroupShare &summary) {
         if (reply.isSuccess()) {
-            if (!summary.isServerTimeSet()) {
+            if (!summary.isServerTimeValueSet()) {
                 // qt does not provide the raw reply, this might be a plaintext response
                 // assume the session is over, but ignore the error
                 // a failing post will abort if the session is over
@@ -268,13 +268,13 @@ void QHaukSession::requestGroupPositionsUpdate()
                 return;
             }
             Q_D(QHaukSession);
-            d->m_lastPositionFetchTime = summary.getServerTimeValue();
+            d->m_lastPositionFetchTime = summary.getServerTime();
             bool updated = false;
             // nickname -> list of [lat, lon, time, provider, accuracy|null, speed|null], oldest first,
             // or null if the member has no points newer than since.
             // Values are untyped QJsonValues, see GroupShare.points in hauk.yaml.
             // Null accuracy and speed are mapped to 0 by toDouble()
-            const auto points = summary.getPointsValue();
+            const auto points = summary.getPoints();
             for (const auto &[name, memberPointsValue] : points.asKeyValueRange()) {
                 if (name == d->m_nickName) {
                     // Ignore our own points, we track our own position separately.
