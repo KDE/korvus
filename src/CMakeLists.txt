@@ -12,7 +12,7 @@ if (TARGET Qt6::QtOpenAPIGeneratorJar)
         ADDITIONAL_PROPERTIES
             cppNamespace=Hauk
     )
-    # we currently can't use the generator on ios, so we have to copy the generated code manually
+    # we currently can't use the generator on android, so we have to copy the generated code manually
     add_custom_command(TARGET qhauk_client POST_BUILD
         #COMMAND ${CMAKE_COMMAND} -E rm -rf ${CMAKE_CURRENT_SOURCE_DIR}/api/generated
         COMMAND ${CMAKE_COMMAND} -E copy_directory
