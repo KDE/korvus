@@ -439,14 +439,13 @@ components:
         maxItems: 6
         items: {}
       example: [[52.52, 13.405, 1800000000.5, 0, 8.0, null]]
-    ShareMetadata:
+    SoloShare:
       type: object
       required: [type, expire, serverTime, interval, points]
       properties:
         type:
           type: integer
-          enum: [0, 1]
-          description: 0 for solo shares, 1 for group shares.
+          enum: [0]
         expire:
           type: integer
           format: int64
@@ -459,35 +458,38 @@ components:
           type: number
           format: double
           description: Update interval in seconds; the smallest active host interval for groups.
-    SoloShare:
-      allOf:
-        - $ref: '#/components/schemas/ShareMetadata'
-        - type: object
-          properties:
-            type:
-              type: integer
-              enum: [0]
-            points:
-              $ref: '#/components/schemas/PointList'
+        points:
+          $ref: '#/components/schemas/PointList'
     GroupShare:
-      allOf:
-        - $ref: '#/components/schemas/ShareMetadata'
-        - type: object
-          properties:
-            type:
-              type: integer
-              enum: [1]
-            points:
-              description: |
-                Nickname-to-point-list map. PHP serializes this as an array when
-                nicknames are contiguous integer keys starting at 0, or when no
-                active hosts remain (empty array).
+      type: object
+      required: [type, expire, serverTime, interval, points]
+      properties:
+        type:
+          type: integer
+          enum: [1]
+        expire:
+          type: integer
+          format: int64
+          description: Share expiration as Unix time in seconds.
+        serverTime:
+          type: number
+          format: double
+          description: Current server Unix time in seconds, including fractions.
+        interval:
+          type: number
+          format: double
+          description: Update interval in seconds; the smallest active host interval for groups.
+        points:
+          description: |
+            Nickname-to-point-list map. PHP serializes this as an array when
+            nicknames are contiguous integer keys starting at 0, or when no
+            active hosts remain (empty array).
 
-                Each value is a PointList, or null for a member without points
-                newer than since (sent by the Go backend, 1.6.2-go).
+            Each value is a PointList, or null for a member without points
+            newer than since (sent by the Go backend, 1.6.2-go).
 
-                The values are untyped ({} becomes QJsonValue) on purpose: the Qt
-                generator ignores nullable on arrays, and a single null value makes
-                it discard the whole map.
-              type: object
-              additionalProperties: {}
+            The values are untyped ({} becomes QJsonValue) on purpose: the Qt
+            generator ignores nullable on arrays, and a single null value makes
+            it discard the whole map.
+          type: object
+          additionalProperties: {}
