@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Korvus
+Name[ar]=كورفوس
 Name[ca]=Korvus
 Name[cs]=Korvus
 Name[es]=Korvus
@@ -12,7 +13,9 @@ Name[pt_BR]=Korvus
 Name[sl]=Korvus
 Name[tr]=Korvus
 Name[uk]=Korvus
+Name[zh_CN]=Korvus
 Comment=Share your real-time location with Hauk
+Comment[ar]=شارك موقعك في الوقت الفعلي مع Hauk
 Comment[ca]=Compartiu la vostra ubicació en temps real amb Hauk
 Comment[cs]=Sdílejte svou polohu v reálném čase s Haukem
 Comment[es]=Comparta su ubicación en tiempo real con Hauk
@@ -24,6 +27,7 @@ Comment[pt_BR]=Compartilhe sua localização em tempo real com o Hauk
 Comment[sl]=Delite sproti svojo lokacijo s Haukom
 Comment[tr]=Gerçek zamanlı konumunuzu Hauk ile paylaşın
 Comment[uk]=Оприлюднення даних щодо вашого інтерактивного розташування за допомогою Hauk
+Comment[zh_CN]=分享您的实时位置到 Hauk
 Exec=Korvus
 Icon=org.kde.korvus
 Categories=Qt;KDE;Utility;Maps;
